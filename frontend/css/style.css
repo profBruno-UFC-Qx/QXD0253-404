@@ -1,0 +1,24 @@
+body {
+  background-color: #f6f7f9;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.caixa {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 0.5rem;
+}
+
+.caixa-form {
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.caixa table {
+  margin-bottom: 0;
+}
