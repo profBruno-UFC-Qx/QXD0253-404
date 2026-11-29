@@ -18,8 +18,8 @@ interface Emprestimo {
   dataEmprestimo: string;
   dataPrevistaDevolucao: string;
   dataDevolucao: string | null;
-  livro: { titulo: string };
-  aluno: { nome: string };
+  livro: { titulo: string } | null; 
+  aluno: { nome: string } | null;   
 }
 
 const form = document.getElementById("form-emprestimo") as HTMLFormElement;
@@ -74,7 +74,7 @@ async function carregarTabelas(): Promise<void> {
   tabelaAbertos.replaceChildren();
   for (const e of abertos.data) {
     const linha = document.createElement("tr");
-    for (const texto of [e.livro.titulo, e.aluno.nome, formatarData(e.dataPrevistaDevolucao)]) {
+    for (const texto of [e.livro?.titulo ?? "(livro removido)", e.aluno?.nome ?? "(aluno removido)", formatarData(e.dataPrevistaDevolucao)]) {
       const td = document.createElement("td");
       td.textContent = texto;
       linha.appendChild(td);
@@ -93,7 +93,7 @@ async function carregarTabelas(): Promise<void> {
   tabelaFinalizados.replaceChildren();
   for (const e of finalizados.data) {
     const linha = document.createElement("tr");
-    for (const texto of [e.livro.titulo, e.aluno.nome, formatarData(e.dataDevolucao ?? "")]) {
+    for (const texto of [e.livro?.titulo ?? "(livro removido)", e.aluno?.nome ?? "(aluno removido)", formatarData(e.dataDevolucao ?? "")]) {
       const td = document.createElement("td");
       td.textContent = texto;
       linha.appendChild(td);
@@ -128,7 +128,7 @@ async function emprestar(evento: SubmitEvent): Promise<void> {
 }
 
 async function devolver(e: Emprestimo): Promise<void> {
-  if (!window.confirm(`Registrar devolução de "${e.livro.titulo}"?`)) return;
+  if (!window.confirm(`Registrar devolução de "${e.livro?.titulo ?? "(livro removido)"}"?`)) return;
   try {
     await chamar(`${ROUTES.emprestimos}/${e.documentId}`, "PUT", {
       data: { dataDevolucao: hoje() },

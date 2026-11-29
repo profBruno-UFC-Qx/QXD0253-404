@@ -43,7 +43,7 @@ async function carregarTabelas() {
     tabelaAbertos.replaceChildren();
     for (const e of abertos.data) {
         const linha = document.createElement("tr");
-        for (const texto of [e.livro.titulo, e.aluno.nome, formatarData(e.dataPrevistaDevolucao)]) {
+        for (const texto of [e.livro?.titulo ?? "(livro removido)", e.aluno?.nome ?? "(aluno removido)", formatarData(e.dataPrevistaDevolucao)]) {
             const td = document.createElement("td");
             td.textContent = texto;
             linha.appendChild(td);
@@ -61,7 +61,7 @@ async function carregarTabelas() {
     tabelaFinalizados.replaceChildren();
     for (const e of finalizados.data) {
         const linha = document.createElement("tr");
-        for (const texto of [e.livro.titulo, e.aluno.nome, formatarData(e.dataDevolucao ?? "")]) {
+        for (const texto of [e.livro?.titulo ?? "(livro removido)", e.aluno?.nome ?? "(aluno removido)", formatarData(e.dataDevolucao ?? "")]) {
             const td = document.createElement("td");
             td.textContent = texto;
             linha.appendChild(td);
@@ -95,7 +95,7 @@ async function emprestar(evento) {
     }
 }
 async function devolver(e) {
-    if (!window.confirm(`Registrar devolução de "${e.livro.titulo}"?`))
+    if (!window.confirm(`Registrar devolução de "${e.livro?.titulo ?? "(livro removido)"}"?`))
         return;
     try {
         await chamar(`${ROUTES.emprestimos}/${e.documentId}`, "PUT", {

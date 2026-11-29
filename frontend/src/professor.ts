@@ -4,8 +4,8 @@ import { chamar, mostrarMensagem } from "./api.js";
 
 interface Emprestimo {
   dataPrevistaDevolucao: string;
-  aluno: { nome: string };
-  livro: { titulo: string };
+  aluno: { nome: string } | null; 
+  livro: { titulo: string } | null; 
 }
 
 const tabela = document.getElementById("tabela-turma") as HTMLTableSectionElement;
@@ -26,7 +26,11 @@ async function carregar(): Promise<void> {
     tabela.replaceChildren();
     for (const emprestimo of resposta.data) {
       const linha = document.createElement("tr");
-      for (const texto of [emprestimo.aluno.nome, emprestimo.livro.titulo, formatarData(emprestimo.dataPrevistaDevolucao)]) {
+      
+      const alunoNome = emprestimo.aluno?.nome ?? "(aluno removido)";
+      const livroTitulo = emprestimo.livro?.titulo ?? "(livro removido)";
+      
+      for (const texto of [alunoNome, livroTitulo, formatarData(emprestimo.dataPrevistaDevolucao)]) {
         const coluna = document.createElement("td");
         coluna.textContent = texto;
         linha.appendChild(coluna);
