@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empréstimos · BiblioHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">BiblioHub</a>
+      <button type="button" id="btn-sair" class="btn btn-outline-light btn-sm ms-auto order-lg-last" data-papel="bibliotecaria professor">Sair</button>
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item" data-papel="visitante bibliotecaria professor"><a class="nav-link" href="index.html">Catálogo</a></li>
+          <li class="nav-item" data-papel="visitante"><a class="nav-link" href="login.html">Entrar</a></li>
+          <li class="nav-item" data-papel="bibliotecaria"><a class="nav-link" href="livros.html">Livros</a></li>
+          <li class="nav-item" data-papel="bibliotecaria"><a class="nav-link" href="alunos.html">Alunos</a></li>
+          <li class="nav-item" data-papel="bibliotecaria"><a class="nav-link active" href="emprestimos.html">Empréstimos</a></li>
+          <li class="nav-item" data-papel="professor"><a class="nav-link" href="professor.html">Minha turma</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1 class="page-title">Empréstimos</h1>
+    <div id="mensagem"></div>
+
+    <form id="form-emprestimo" class="caixa caixa-form">
+      <div class="row g-3">
+        <div class="col-md-5">
+          <label for="livro" class="form-label">Livro</label>
+          <select id="livro" class="form-select" required></select>
+        </div>
+        <div class="col-md-5">
+          <label for="aluno" class="form-label">Aluno</label>
+          <select id="aluno" class="form-select" required></select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">Emprestar</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="caixa table-responsive mb-4">
+      <h2 class="h5 p-3 mb-0">Não devolvidos</h2>
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Livro</th>
+            <th>Aluno</th>
+            <th>Devolução prevista</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-abertos"></tbody>
+      </table>
+    </div>
+
+    <div class="caixa table-responsive">
+      <h2 class="h5 p-3 mb-0">Devolvidos</h2>
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Livro</th>
+            <th>Aluno</th>
+            <th>Devolvido em</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-finalizados"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="dist/emprestimos.js"></script>
+</body>
+</html>
