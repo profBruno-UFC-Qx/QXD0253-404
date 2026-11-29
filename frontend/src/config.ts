@@ -1,29 +1,25 @@
 /**Endereço do Strapi*/
 export const API_URL = "http://localhost:1337";
-
 /**Rotas da API*/
 export const ROUTES = {
   login: "/api/auth/local",
   me: "/api/users/me?populate=role",
-
-  catalogo: "/api/catalogo",
-
+  catalogo: "/api/livros?sort=titulo&pagination[pageSize]=100",
   livros: "/api/livros",
   livrosLista: "/api/livros?sort=titulo&pagination[pageSize]=100",
-
-  minhaTurma: "/api/emprestimos/minha-turma",
+  alunos: "/api/alunos",
+  alunosLista: "/api/alunos?sort=nome&pagination[pageSize]=100",
+  emprestimos: "/api/emprestimos",
 } as const;
-
 export const ROLES = {
   bibliotecaria: "bibliotecaria",
   professor: "professor",
 } as const;
-
 export const STORAGE_KEYS = {
   token: "jwt",
   role: "role",
+  turma: "turma",
 } as const;
-
 export const PAGES = {
   catalogo: "index.html",
   login: "login.html",

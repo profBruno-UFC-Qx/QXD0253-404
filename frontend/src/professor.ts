@@ -1,11 +1,11 @@
 import { exigirPapel } from "./navbar.js";
-import { ROLES, ROUTES } from "./config.js";
+import { ROLES, ROUTES, STORAGE_KEYS } from "./config.js";
 import { chamar, mostrarMensagem } from "./api.js";
 
 interface Emprestimo {
-  aluno: string;
-  livro: string;
-  dataPrevista: string; // AAAA-MM-DD
+  dataPrevistaDevolucao: string;
+  aluno: { nome: string };
+  livro: { titulo: string };
 }
 
 const tabela = document.getElementById("tabela-turma") as HTMLTableSectionElement;
@@ -16,13 +16,17 @@ function formatarData(data: string): string {
 }
 
 async function carregar(): Promise<void> {
+  const turma = localStorage.getItem(STORAGE_KEYS.turma) ?? "";
+  const consulta =
+    `${ROUTES.emprestimos}?filters[dataDevolucao][$null]=true` +
+    `&filters[aluno][turma][$eq]=${encodeURIComponent(turma)}` +
+    `&populate[aluno]=true&populate[livro]=true&pagination[pageSize]=100`;
   try {
-    const resposta = await chamar<{ data: Emprestimo[] }>(ROUTES.minhaTurma);
+    const resposta = await chamar<{ data: Emprestimo[] }>(consulta);
     tabela.replaceChildren();
-
     for (const emprestimo of resposta.data) {
       const linha = document.createElement("tr");
-      for (const texto of [emprestimo.aluno, emprestimo.livro, formatarData(emprestimo.dataPrevista)]) {
+      for (const texto of [emprestimo.aluno.nome, emprestimo.livro.titulo, formatarData(emprestimo.dataPrevistaDevolucao)]) {
         const coluna = document.createElement("td");
         coluna.textContent = texto;
         linha.appendChild(coluna);

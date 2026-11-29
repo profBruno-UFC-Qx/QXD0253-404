@@ -5,7 +5,7 @@ import { chamar, mostrarMensagem } from "./api.js";
 interface ItemCatalogo {
   titulo: string;
   autor: string;
-  disponivel: boolean;
+  disponiveis: number;
 }
 
 const tabela = document.getElementById("tabela-catalogo") as HTMLTableSectionElement;
@@ -26,8 +26,8 @@ async function carregar(): Promise<void> {
 
       const colunaSituacao = document.createElement("td");
       const selo = document.createElement("span");
-      selo.className = livro.disponivel ? "badge text-bg-success" : "badge text-bg-secondary";
-      selo.textContent = livro.disponivel ? "Disponível" : "Indisponível";
+      selo.className = livro.disponiveis > 0 ? "badge text-bg-success" : "badge text-bg-secondary";
+      selo.textContent = livro.disponiveis > 0 ? "Disponível" : "Indisponível";
       colunaSituacao.appendChild(selo);
 
       linha.append(colunaTitulo, colunaAutor, colunaSituacao);
