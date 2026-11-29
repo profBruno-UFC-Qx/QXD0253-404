@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "livros",
+  "info": {
+    "singularName": "livro",
+    "pluralName": "livros",
+    "displayName": "Livro"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": true
+    },
+    "autor": {
+      "type": "string",
+      "required": true
+    },
+    "quantidade": {
+      "type": "integer",
+      "required": true
+    },
+    "emprestimos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::emprestimo.emprestimo",
+      "mappedBy": "livro"
+    }
+  }
+}

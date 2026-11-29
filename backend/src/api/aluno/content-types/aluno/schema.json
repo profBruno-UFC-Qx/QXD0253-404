@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "alunos",
+  "info": {
+    "singularName": "aluno",
+    "pluralName": "alunos",
+    "displayName": "Aluno"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "required": true
+    },
+    "matricula": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "turma": {
+      "type": "string",
+      "required": true
+    },
+    "emprestimos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::emprestimo.emprestimo",
+      "mappedBy": "aluno"
+    }
+  }
+}

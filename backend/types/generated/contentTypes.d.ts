@@ -480,6 +480,102 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAlunoAluno extends Struct.CollectionTypeSchema {
+  collectionName: 'alunos';
+  info: {
+    displayName: 'Aluno';
+    pluralName: 'alunos';
+    singularName: 'aluno';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    emprestimos: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::emprestimo.emprestimo'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::aluno.aluno'> &
+      Schema.Attribute.Private;
+    matricula: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    nome: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    turma: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiEmprestimoEmprestimo extends Struct.CollectionTypeSchema {
+  collectionName: 'emprestimos';
+  info: {
+    displayName: 'Emprestimo';
+    pluralName: 'emprestimos';
+    singularName: 'emprestimo';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    aluno: Schema.Attribute.Relation<'manyToOne', 'api::aluno.aluno'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    dataDevolucao: Schema.Attribute.Date;
+    dataEmprestimo: Schema.Attribute.Date & Schema.Attribute.Required;
+    dataPrevistaDevolucao: Schema.Attribute.Date & Schema.Attribute.Required;
+    livro: Schema.Attribute.Relation<'manyToOne', 'api::livro.livro'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::emprestimo.emprestimo'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiLivroLivro extends Struct.CollectionTypeSchema {
+  collectionName: 'livros';
+  info: {
+    displayName: 'Livro';
+    pluralName: 'livros';
+    singularName: 'livro';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    autor: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    emprestimos: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::emprestimo.emprestimo'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::livro.livro'> &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    quantidade: Schema.Attribute.Integer & Schema.Attribute.Required;
+    titulo: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface PluginContentReleasesRelease
   extends Struct.CollectionTypeSchema {
   collectionName: 'strapi_releases';
@@ -991,6 +1087,7 @@ export interface PluginUsersPermissionsUser
       'manyToOne',
       'plugin::users-permissions.role'
     >;
+    turma: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1015,6 +1112,9 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::aluno.aluno': ApiAlunoAluno;
+      'api::emprestimo.emprestimo': ApiEmprestimoEmprestimo;
+      'api::livro.livro': ApiLivroLivro;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
