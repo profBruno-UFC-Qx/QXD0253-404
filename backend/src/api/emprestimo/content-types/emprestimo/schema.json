@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "emprestimos",
+  "info": {
+    "singularName": "emprestimo",
+    "pluralName": "emprestimos",
+    "displayName": "Emprestimo"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "dataEmprestimo": {
+      "type": "date",
+      "required": true
+    },
+    "dataDevolucao": {
+      "type": "date",
+      "required": false
+    },
+    "dataPrevistaDevolucao": {
+      "type": "date",
+      "required": true
+    },
+    "livro": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::livro.livro",
+      "inversedBy": "emprestimos"
+    },
+    "aluno": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::aluno.aluno",
+      "inversedBy": "emprestimos"
+    }
+  }
+}
